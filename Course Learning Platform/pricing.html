@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pricing Plans</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f9f9f9;
+  }
+  .pricing-section {
+    max-width: 1200px;
+    margin: auto;
+  }
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 1em;
+  }
+  .pricing-header h2 {
+    margin: 0;
+    font-weight: bold;
+  }
+  .pricing-header p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 0.2em;
+  }
+  .plans-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .plan {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .plan-header {
+    background-color: #006ba6;
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 1.5em;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+  .plan-header small {
+    display: block;
+    font-weight: normal;
+    font-size: 0.9rem;
+    margin-top: 0.3em;
+  }
+  .plan-price {
+    padding: 1.5em 1.5em 1em;
+    font-size: 1rem;
+    color: #333;
+  }
+  .plan-price strong {
+    display: block;
+    margin-top: 0.3em;
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: #666;
+  }
+  .btn {
+    background-color: #2e6b34;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    margin: 0 1.5em 1.5em;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    user-select: none;
+  }
+  .btn:hover {
+    background-color: #285a2a;
+  }
+  .features {
+    padding: 0 1.5em 1.5em;
+    color: #444;
+    font-size: 0.9rem;
+  }
+  .features li {
+    margin-top: 0.5em;
+    list-style: none;
+    position: relative;
+    padding-left: 20px;
+  }
+  .features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #2e6b34;
+    font-weight: bold;
+  }
+  .trusted-companies {
+  background: #21823b;
+  border-radius: 16px;
+  padding: 26px 14px;
+  text-align: center;
+  max-width: 960px;
+  margin: 24px auto;
+}
+.headline {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+.logos {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.logos img {
+  background: #eaeaea;
+  border-radius: 6px;
+  height: 50px;
+  width: 110px;
+  object-fit: contain;
+  padding: 7px;
+}
+</style>
+</head>
+<body>
+ <!-- Header Layout with Dropdown -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="images/IMG_20250630_203827_175-removebg-preview.png" alt="webwave" class="logo" />
+    <div class="search-box">
+      <span class="search-icon"></span>
+      <input type="text" placeholder="🔎Search courses" />
+    </div>
+  </div>
+  <div class="navbar-center">
+    <a href="index.html" class="nav-link active">Home</a>
+    <div class="dropdown">
+      <a href="#" class="nav-link dropdown-toggle" id="coursesMenu">Courses</a>
+      <!-- Courses Dropdown Menu -->
+<div class="dropdown-menu" id="coursesDropdown">
+  <div class="dropdown-grid">
+    <div>
+      <h4>Explore Roles</h4>
+      <ul>
+        <li>Data Analyst</li>
+        <li>Project Manager</li>
+        <li>Cyber Security Analyst</li>
+        <li>Data Scientist</li>
+        <li>Business Intelligence Analyst</li>
+        <li>Digital Marketing Specialist</li>
+        <li>UI / UX Designer</li>
+        <li>Machine Learning Engineer</li>
+        <li>Social Media Specialist</li>
+        <li>Computer Support Specialist</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Categories</h4>
+      <ul>
+        <li>Business</li>
+        <li>Data Science</li>
+        <li>Information Technology</li>
+        <li>Computer Science</li>
+        <li>Life Sciences</li>
+        <li>Physical Science and Engineering</li>
+        <li>Personal Development</li>
+        <li>Social Sciences</li>
+        <li>Language Learning</li>
+        <li>Arts and Humanities</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Earn a professional certificate</h4>
+      <ul>
+        <li>Business</li>
+        <li>Computer Science</li>
+        <li>Data Science</li>
+        <li>Information Technology</li>
+      </ul>
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Trending Skills</h4>
+      <ul>
+        <li>Python</li>
+        <li>Artificial Intelligence</li>
+        <li>Excel</li>
+        <li>Machine Learning</li>
+        <li>SQL</li>
+        <li>Project Management</li>
+        <li>Power BI</li>
+        <li>Marketing</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Subjects</h4>
+      <ul>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Cybersecurity</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+    <a href="learning.html" class="nav-link">Live Learning</a>
+    <a href="pricing.html" class="nav-link">Plans&amp; Pricing</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+  <div class="navbar-right">
+    <button class="nav-btn login">Log In</button>
+    <button class="nav-btn signup">Sign Up</button>
+  </div>
+  <button class="mobile-menu-toggle">&#9776;</button>
+</nav> <br><br>
+!-- Modal Overlay -->
+<div class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close">&times;</button>
+    <div class="modal-content">
+      <div class="modal-illustration">
+        <img src="images/log.png" alt="illustration" style="width:290px;height:350px;border-radius:20px;">
+      </div>
+      <div class="modal-form">
+        <h2>Sign in to continue your learning journey</h2>
+        <form>
+          <label for="first" class="input-label">First Name*</label>
+          <input id="first" type="text" placeholder="Enter First Name" class="input-field" required>
+
+          <label for="last" class="input-label">Last Name*</label>
+          <input id="last" type="text" placeholder="Enter Last Name" class="input-field" required>
+
+          <label for="email" class="input-label">Email*</label>
+          <input id="email" type="email" placeholder="Enter email id" class="input-field" required>
+
+          <button type="submit" class="sign-btn" onclick="alert('Signed Up')">Sign In</button>
+        </form>
+        <div class="modal-footer">
+          <span>Already have an account? <a href="#">Log In</a></span>
+          <div class="other-options">Other&nbsp; Sign in Options</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modal HTML -->
+<div class="overlay" id="loginModalOverlay">
+  <div class="login-modal">
+    <div class="modal-left">
+      <img src="images/log.png" alt="Login Illustration" />
+    </div>
+    <div class="modal-right">
+      <button class="close-modal" id="closeLoginModal" title="Close">&times;</button>
+      <h2>Log in to continue your learning journey</h2>
+      <form class="email-form">
+        <input type="email" placeholder="Enter email" required />
+        <button type="submit" class="btn-primary" onclick="alert('LOgged In')">
+          <i>✉️</i> Continue With Mail
+        </button>
+      </form>
+      <div class="login-divider"></div>
+      <div class="other-login-label">Other Log in Options</div>
+      <div class="login-options">
+        <button title="Log in with Google"><b>G</b></button>
+        <button title="Log in with Facebook"><b>f</b></button>
+        <button title="Log in with Apple"><b> 🍎</b></button>
+      </div>
+      <div class="extra-links">
+        Don't Have an account? <a href="#">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="pricing-section">
+  <header class="pricing-header">
+    <h2>Choose a plan for success</h2>
+    <p>Don't want to buy courses one by one? Pick a plan to help you, your team, or your organization achieve outcomes faster.</p>
+  </header>
+  <div class="plans-container">
+
+    <article class="plan">
+      <div class="plan-header">
+        Personal Plan<br>
+        <small>For you <br> Individuals</small>
+      </div>
+      <div class="plan-price">
+        ₹500 per month<br>
+        <strong>Billed monthly or annually. Cancel anytime.</strong>
+      </div>
+      <button class="btn">Start Subscription</button>
+      <ul class="features">
+        <li>Access to 26,000+ top courses</li>
+        <li>Certification prep</li>
+        <li>Goal-focused recommendations</li>
+        <li>AI-powered coding exercises</li>
+      </ul>
+    </article>
+
+    <article class="plan">
+      <div class="plan-header">
+        Team Plan<br>
+        <small>For your team <br> 2 to 20 People</small>
+      </div>
+      <div class="plan-price">
+        ₹2,000 a month per user<br>
+        <strong>Billed annually. Cancel anytime.</strong>
+      </div>
+      <button class="btn">Start Subscription</button>
+      <ul class="features">
+        <li>Access to 13,000+ top courses</li>
+        <li>Certification prep</li>
+        <li>Goal-focused recommendations</li>
+        <li>AI-powered coding exercises</li>
+        <li>Analytics and adoption reports</li>
+      </ul>
+    </article>
+
+    <article class="plan">
+      <div class="plan-header">
+        Enterprise Plan<br>
+        <small>For your whole organization <br> More than 20 People</small>
+      </div>
+      <div class="plan-price">
+        Contact sales for pricing.
+      </div>
+      <button class="btn">Request a Demo</button>
+      <ul class="features">
+        <li>Access to 30,000+ top courses</li>
+        <li>Certification prep</li>
+        <li>Goal-focused recommendations</li>
+        <li>AI-powered coding exercises</li>
+        <li>Advanced analytics and insights</li>
+        <li>Dedicated customer success team</li>
+        <li>International course collection featuring 15 languages</li>
+        <li>Customizable content</li>
+        <li>Hands-on tech training with add-on</li>
+      </ul>
+    </article>
+ </div>
+</section>
+<div class="trusted-companies">
+  <div class="headline">
+    Trusted by over 16,000 companies and millions of learners around the world
+  </div>
+  <div class="logos">
+    <img src="images/image 2.png" alt="Samsung">
+    <img src="images/image 1.png" alt="Cisco">
+    <img src="images/image 3.png" alt="Ericsson">
+    <img src="images/image 4.png" alt="P&G">
+  </div>
+</div>
+
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Subjects</h4>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Discover Webwave</h4>
+      <ul>
+        <li><b>Get the app</b></li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal & Accessibility</h4>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+  const subscriptionButtons = document.querySelectorAll('.btn');
+
+  subscriptionButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const planName = button.closest('.plan').querySelector('.plan-header').innerText.split('\n')[0];
+      if (button.innerText === "Start Subscription") {
+        alert(`You selected the ${planName} plan. Proceeding to subscription.`);
+        // Redirect example:
+        // window.location.href = "/subscribe?plan=" + encodeURIComponent(planName);
+      } else if (button.innerText === "Request a Demo") {
+        alert(`Thank you for your interest in the ${planName}. We will contact you soon.`);
+        // Redirect example:
+        // window.location.href = "/request-demo";
+      }
+    });
+  });
+});
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>

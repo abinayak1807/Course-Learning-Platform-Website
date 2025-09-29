@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trending Skills Booking Grid</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.skills-section {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 10px;
+}
+.skills-headline {
+  font-size: 1.09rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.skills-banner {
+  background: #1db47c;
+  color: #fff;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 26px;
+  padding: 12px 0;
+  letter-spacing: 0.03em;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.skill-card {
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 17px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  padding: 16px 12px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.18s, transform 0.16s;
+  position: relative;
+}
+.skill-card:hover {
+  box-shadow: 0 8px 28px rgba(27,135,76,0.16), 0 2px 8px rgba(0,0,0,0.06);
+  transform: scale(1.04);
+  z-index: 1;
+  border-color: #197e4b;
+}
+.skill-image {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  background: #237b9e;
+  border-radius: 50% 50% 0 0 / 50% 50% 0 0;
+  margin-bottom: 13px;
+  margin-top: 5px;
+}
+.skill-info {
+  text-align: left;
+  width: 100%;
+  margin-bottom: 11px;
+}
+.skill-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: #222;
+}
+.skill-teacher {
+  font-size: 0.97rem;
+  margin-bottom: 1px;
+  color: #222;
+  font-weight: 500;
+}
+.skill-meta {
+  font-size: 0.93rem;
+  color: #222;
+  margin-bottom: 2px;
+}
+.skill-meta.limited {
+  color: #8da3a1;
+  text-decoration: line-through;
+}
+.skill-meta.available {
+  color: #199449;
+  font-weight: 500;
+}
+.book-btn {
+  background: #199449;
+  color: #fff;
+  border: none;
+  border-radius: 19px;
+  padding: 7px 23px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 7px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  transition: background 0.14s, transform 0.14s;
+  box-shadow: 0 2px 6px rgba(27,135,76,0.13);
+}
+.book-btn:hover {
+  background: #cccecd;
+  transform: scale(1.06);
+  color: #222;
+}
+@media (max-width: 1100px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+}
+
+ .body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1376b1; /* Page background if needed */
+    }
+    header {
+      background-color: #1376b1; /* Blue background color */
+      padding: 40px 0;
+      color: white;
+      text-align: center;
+    }
+    header > div:first-child {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 24px;
+    }
+    .view-more {
+      position: absolute;
+      right: 30px;
+      top: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(20,40,90, 0.08);
+      width: 270px;
+      padding: 18px 0 28px 0;
+      text-align: center;
+      color: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 14px;
+    }
+    .card img {
+      border-radius: 10px 10px 0 0;
+      width: 90%;
+      height: 120px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-weight: bold;
+      margin: 8px 0 6px;
+    }
+    .card .start-date {
+      font-weight: 600;
+      margin: 12px 0 14px;
+      font-size: 13px;
+    }
+    .button {
+      background-color: #2b7831;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .button:hover {
+      background-color: #215b27;
+    }
+
+    .webwave-banner {
+  background: #27c96e;
+  border-radius: 18px;
+  margin: 40px auto;
+  padding: 36px 20px;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.banner-content {
+  text-align: center;
+  width: 100%;
+}
+
+.banner-question {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 26px;
+  color: #222;
+  padding: 0 10px;
+}
+
+.banner-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.banner-buttons button {
+  background: #fff;
+  border: none;
+  font-size: 0.98rem;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.banner-buttons button:hover {
+  box-shadow: 0 2px 8px rgb(15, 177, 15);
+  background: green;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .banner-question {
+    font-size: 1.1rem;
+  }
+
+  .banner-buttons button {
+    flex: 1 1 100%;
+    max-width: 280px;
+    margin: 4px auto;
+  }
+}
+
+</style>
+</head>
+<body>
+     <!-- Header Layout with Dropdown -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="images/IMG_20250630_203827_175-removebg-preview.png" alt="webwave" class="logo" />
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search courses" />
+    </div>
+  </div>
+  <div class="navbar-center">
+    <a href="index.html" class="nav-link active">Home</a>
+    <div class="dropdown">
+      <a href="#" class="nav-link dropdown-toggle" id="coursesMenu">Courses</a>
+      <!-- Courses Dropdown Menu -->
+<div class="dropdown-menu" id="coursesDropdown">
+  <div class="dropdown-grid">
+    <div>
+      <h4>Explore Roles</h4>
+      <ul>
+        <li>Data Analyst</li>
+        <li>Project Manager</li>
+        <li>Cyber Security Analyst</li>
+        <li>Data Scientist</li>
+        <li>Business Intelligence Analyst</li>
+        <li>Digital Marketing Specialist</li>
+        <li>UI / UX Designer</li>
+        <li>Machine Learning Engineer</li>
+        <li>Social Media Specialist</li>
+        <li>Computer Support Specialist</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Categories</h4>
+      <ul>
+        <li>Business</li>
+        <li>Data Science</li>
+        <li>Information Technology</li>
+        <li>Computer Science</li>
+        <li>Life Sciences</li>
+        <li>Physical Science and Engineering</li>
+        <li>Personal Development</li>
+        <li>Social Sciences</li>
+        <li>Language Learning</li>
+        <li>Arts and Humanities</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Earn a professional certificate</h4>
+      <ul>
+        <li>Business</li>
+        <li>Computer Science</li>
+        <li>Data Science</li>
+        <li>Information Technology</li>
+      </ul>
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Trending Skills</h4>
+      <ul>
+        <li>Python</li>
+        <li>Artificial Intelligence</li>
+        <li>Excel</li>
+        <li>Machine Learning</li>
+        <li>SQL</li>
+        <li>Project Management</li>
+        <li>Power BI</li>
+        <li>Marketing</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Subjects</h4>
+      <ul>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Cybersecurity</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+    <a href="learning.html" class="nav-link">Live Learning</a>
+    <a href="pricing.html" class="nav-link">Plans&amp; Pricing</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+  <div class="navbar-right">
+    <button class="nav-btn login">Log In</button>
+    <button class="nav-btn signup">Sign Up</button>
+  </div>
+  <button class="mobile-menu-toggle">&#9776;</button>
+</nav>
+!-- Modal Overlay -->
+<div class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close">&times;</button>
+    <div class="modal-content">
+      <div class="modal-illustration">
+        <img src="images/log.png" alt="illustration" style="width:290px;height:350px;border-radius:20px;">
+      </div>
+      <div class="modal-form">
+        <h2>Sign in to continue your learning journey</h2>
+        <form>
+          <label for="first" class="input-label">First Name*</label>
+          <input id="first" type="text" placeholder="Enter First Name" class="input-field" required>
+
+          <label for="last" class="input-label">Last Name*</label>
+          <input id="last" type="text" placeholder="Enter Last Name" class="input-field" required>
+
+          <label for="email" class="input-label">Email*</label>
+          <input id="email" type="email" placeholder="Enter email id" class="input-field" required>
+
+          <button type="submit" class="sign-btn" onclick="alert('Signed Up')">Sign In</button>
+        </form>
+        <div class="modal-footer">
+          <span>Already have an account? <a href="#">Log In</a></span>
+          <div class="other-options">Other&nbsp; Sign in Options</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modal HTML -->
+<div class="overlay" id="loginModalOverlay">
+  <div class="login-modal">
+    <div class="modal-left">
+      <img src="images/log.png" alt="Login Illustration" />
+    </div>
+    <div class="modal-right">
+      <button class="close-modal" id="closeLoginModal" title="Close">&times;</button>
+      <h2>Log in to continue your learning journey</h2>
+      <form class="email-form">
+        <input type="email" placeholder="Enter email" required />
+        <button type="submit" class="btn-primary">
+          <i>✉️</i> Continue With Mail
+        </button>
+      </form>
+      <div class="login-divider"></div>
+      <div class="other-login-label">Other Log in Options</div>
+      <div class="login-options">
+        <button title="Log in with Google"><b>G</b></button>
+        <button title="Log in with Facebook"><b>f</b></button>
+        <button title="Log in with Apple"><b> 🍎</b></button>
+      </div>
+      <div class="extra-links">
+        Don't Have an account? <a href="#">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="skills-section">
+  <div class="skills-headline">Live online classes Book your seat now</div>
+  <div class="skills-banner">Trending skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250703_133115_002-removebg-preview.png" alt="Python 45 Days programme" />
+      <div class="skill-info">
+        <div class="skill-title">Python 45 Days programme</div>
+        <div class="skill-teacher">Dr. A.V prabhu</div>
+        <div class="skill-meta">45 days live class</div>
+        <div class="skill-meta">Just ₹ 3000 only</div>
+        <div class="skill-meta">Provide material</div>
+        <div class="skill-meta available">Limited seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Python 45 Days programme')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250703_133125_375-removebg-preview.png" alt="Data analytics" />
+      <div class="skill-info">
+        <div class="skill-title">Data analytics</div>
+        <div class="skill-teacher">Dr. S.V Anu</div>
+        <div class="skill-meta">90 days live class</div>
+        <div class="skill-meta">Just ₹ 6000 only</div>
+        <div class="skill-meta">Provide material</div>
+        <div class="skill-meta available">5 seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Data analytics')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250630_210212_057-removebg-preview.png" alt="Data Science" />
+      <div class="skill-info">
+        <div class="skill-title">Data Science</div>
+        <div class="skill-teacher">Dr. S.V Anu</div>
+        <div class="skill-meta">90 days live class</div>
+        <div class="skill-meta">Just ₹ 6000 only</div>
+        <div class="skill-meta">Provide material</div>
+        <div class="skill-meta available">5 seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Data Science')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250702_143953_614-removebg-preview.png" alt="AI 100 days programme" />
+      <div class="skill-info">
+        <div class="skill-title">AI 100 days programme</div>
+        <div class="skill-teacher">Dr. A.V Prabhu</div>
+        <div class="skill-meta">100 days live class</div>
+        <div class="skill-meta">Just ₹ 20000 only</div>
+        <div class="skill-meta">Provide material and video</div>
+        <div class="skill-meta available">3 seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('AI 100 days programme')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250703_132747_432-removebg-preview.png" alt="Machine Learning" />
+      <div class="skill-info">
+        <div class="skill-title">Machine Learning</div>
+        <div class="skill-teacher">Dr. B. Arun</div>
+        <div class="skill-meta">60 days live class</div>
+        <div class="skill-meta">Just ₹ 5000 only</div>
+        <div class="skill-meta limited">Provide material</div>
+        <div class="skill-meta available">Limited seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Machine Learning')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250703_132802_742-removebg-preview.png" alt="Marketing" />
+      <div class="skill-info">
+        <div class="skill-title">Marketing</div>
+        <div class="skill-teacher">Dr. S. Subbu</div>
+        <div class="skill-meta">90 days live class</div>
+        <div class="skill-meta">Just ₹ 100000 only</div>
+        <div class="skill-meta">Provide material</div>
+        <div class="skill-meta available">10 seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Marketing')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250703_133037_687-removebg-preview.png" alt="Business Intelligence analyst" />
+      <div class="skill-info">
+        <div class="skill-title">Business Intelligence analyst</div>
+        <div class="skill-teacher">Dr. S. Subbu</div>
+        <div class="skill-meta">120 days live class</div>
+        <div class="skill-meta">Just ₹ 15000 only</div>
+        <div class="skill-meta">Provide material and video</div>
+        <div class="skill-meta available">6 seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Business Intelligence analyst')">Book Now</button>
+    </div>
+    <div class="skill-card">
+      <img class="skill-image" src="images/IMG_20250703_133052_549-removebg-preview.png" alt="Information Technology" />
+      <div class="skill-info">
+        <div class="skill-title">Information Technology</div>
+        <div class="skill-teacher">Dr. A. Aria</div>
+        <div class="skill-meta">100 days live class</div>
+        <div class="skill-meta">Just ₹ 20000 only</div>
+        <div class="skill-meta">Provide material and video</div>
+        <div class="skill-meta available">3 seats are available</div>
+      </div>
+      <button class="book-btn" onclick="showBooking('Information Technology')">Book Now</button>
+    </div>
+  </div>
+</div>
+<!---->
+<div class="body">
+<header>
+    <div>Professional Certificate Training</div>
+    <div class="view-more">View More</div>
+</header>
+    <div class="card-container">
+      <div class="card">
+        <img src="images/360_F_447703909_VspRsCZeqQpotakIjWwqLlv5s8dTG6V8.jpg" alt="Business" />
+        <h3>Businesss</h3>
+        <p>Developing and selling online courses, lesson plans, and other educational materials. Creating interactive and gamified language learning experiences</p>
+        <div class="start-date">Starts on 20th July</div>
+        <a href="#" class="button"  onclick="alert('Your Training Booked!')">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/business-stocks-professional-uz4x7mtnrljcqupk.jpg" alt="Computer Science" />
+        <h3>Computer Science</h3>
+        <p>Learning to code using various languages (e.g., block-based, Python, JavaScript) is a core component.</p>
+        <div class="start-date">Starts on 21th July</div>
+        <a href="#" class="button" onclick="alert('Your Training Booked!')">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/photo-1610563166150-b34df4f3bcd6.jpg" alt="Data Science" />
+        <h3>Data Science</h3>
+        <p>Data science helps create customized learning paths by analyzing student performance, learning styles, and preferences.</p>
+        <div class="start-date">Starts on 28th July</div>
+        <a href="#" class="button" onclick="alert('Your Training Booked!')">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/360_F_314927575_yqFMAuXFTNC6gBflR2njRZ4bQb8dAb7y.jpg" alt="Information Technology" />
+        <h3>Information Technology</h3>
+        <p>IT education covers core concepts like computer hardware, software, programming, databases, and networking</p>
+        <div class="start-date">Starts on 5th August</div>
+        <a href="#" class="button" onclick="alert('Your Training Booked!')">Book Now</a>
+      </div>
+    </div>
+    </div><br>
+
+    <div class="webwave-banner">
+  <div class="banner-content">
+    <div class="banner-question">
+      What brings you to webwave today?
+    </div>
+    <div class="banner-buttons">
+      <button>Start my career</button>
+      <button>Change my career</button>
+      <button>Grow in my current role</button>
+      <button>Explore topics outside of work</button>
+    </div>
+  </div>
+</div>
+
+    <!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Subjects</h4>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Discover Webwave</h4>
+      <ul>
+        <li><b>Get the app</b></li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal & Accessibility</h4>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showBooking(courseName) {
+  alert('You have selected to book: ' + courseName);
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>

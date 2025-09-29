@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact Us Section</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+    color: #1a1a1a;
+  }
+  .contact-section {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 24px 12px;
+    background: #fff;
+    border-radius: 8px;
+  }
+  .contact-header {
+    text-align: center;
+  }
+  .contact-header h2 {
+    margin-bottom: 2px;
+    font-size: 1.22rem;
+  }
+  .contact-header p {
+    font-size: 0.98rem;
+    margin-bottom: 18px;
+    color: #222;
+  }
+  .contact-box {
+    border: 1.2px solid #b5b5b5;
+    border-radius: 12px;
+    background: #f7f7f7;
+    width: 95%;
+    max-width: 340px;
+    margin: 0 auto 36px auto;
+    padding: 16px 20px;
+    font-size: 1.02rem;
+    box-shadow: 0 2px 10px rgba(180,180,180,0.04);
+    text-align: left;
+  }
+  .contact-box a {
+    color: #236cbb;
+    word-break: break-word;
+    text-decoration: underline;
+  }
+  .office-title {
+    text-align: center;
+    margin: 34px 0 20px 0;
+    font-size: 1.15rem;
+  }
+  .office-locations {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 38px 22px;
+    margin-bottom: 30px;
+  }
+  .office-block {
+    text-align: center;
+    width: 210px;
+  }
+  .office-block img {
+    width: 210px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eee;
+    margin-bottom: 8px;
+  }
+  .office-label {
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .origins {
+    text-align: center;
+    max-width: 580px;
+    margin: 32px auto 0 auto;
+  }
+  .origins h3 {
+    margin-bottom: 9px;
+    font-size: 1.07rem;
+  }
+  .origins p {
+    margin-bottom: 13px;
+    font-size: 0.97rem;
+    color: #202020;
+  }
+
+  /* Responsive styles */
+  @media (max-width: 800px) {
+    .office-locations {
+      gap: 26px 10px;
+    }
+    .office-block, .office-block img {
+      width: 156px;
+      min-width: 100px;
+      height: 102px;
+    }
+  }
+  @media (max-width: 600px) {
+    .contact-section {
+      padding: 10px 3vw;
+    }
+    .contact-box {
+      padding: 10px 4px;
+      margin-bottom: 22px;
+    }
+    .office-title {
+      margin: 22px 0 12px 0;
+    }
+    .office-locations {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px 0;
+    }
+    .office-block, .office-block img {
+      width: 92vw;
+      min-width: 70px;
+      height: 27vw;
+      max-width: 360px;
+      max-height: 130px;
+    }
+    .origins {
+      margin: 18px 0 0 0;
+    }
+  }
+</style>
+</head>
+<body>
+     <!-- Header Layout with Dropdown -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="images/IMG_20250630_203827_175-removebg-preview.png" alt="webwave" class="logo" />
+    <div class="search-box">
+      <span class="search-icon"></span>
+      <input type="text" placeholder="🔎Search courses" />
+    </div>
+  </div>
+  <div class="navbar-center">
+    <a href="index.html" class="nav-link active">Home</a>
+    <div class="dropdown">
+      <a href="#" class="nav-link dropdown-toggle" id="coursesMenu">Courses</a>
+      <!-- Courses Dropdown Menu -->
+<div class="dropdown-menu" id="coursesDropdown">
+  <div class="dropdown-grid">
+    <div>
+      <h4>Explore Roles</h4>
+      <ul>
+        <li>Data Analyst</li>
+        <li>Project Manager</li>
+        <li>Cyber Security Analyst</li>
+        <li>Data Scientist</li>
+        <li>Business Intelligence Analyst</li>
+        <li>Digital Marketing Specialist</li>
+        <li>UI / UX Designer</li>
+        <li>Machine Learning Engineer</li>
+        <li>Social Media Specialist</li>
+        <li>Computer Support Specialist</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Categories</h4>
+      <ul>
+        <li>Business</li>
+        <li>Data Science</li>
+        <li>Information Technology</li>
+        <li>Computer Science</li>
+        <li>Life Sciences</li>
+        <li>Physical Science and Engineering</li>
+        <li>Personal Development</li>
+        <li>Social Sciences</li>
+        <li>Language Learning</li>
+        <li>Arts and Humanities</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Earn a professional certificate</h4>
+      <ul>
+        <li>Business</li>
+        <li>Computer Science</li>
+        <li>Data Science</li>
+        <li>Information Technology</li>
+      </ul>
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Trending Skills</h4>
+      <ul>
+        <li>Python</li>
+        <li>Artificial Intelligence</li>
+        <li>Excel</li>
+        <li>Machine Learning</li>
+        <li>SQL</li>
+        <li>Project Management</li>
+        <li>Power BI</li>
+        <li>Marketing</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Subjects</h4>
+      <ul>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Cybersecurity</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+    <a href="learning.html" class="nav-link">Live Learning</a>
+    <a href="pricing.html" class="nav-link">Plans&amp; Pricing</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+  <div class="navbar-right">
+    <button class="nav-btn login">Log In</button>
+    <button class="nav-btn signup">Sign Up</button>
+  </div>
+  <button class="mobile-menu-toggle">&#9776;</button>
+</nav>
+!-- Modal Overlay -->
+<div class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close">&times;</button>
+    <div class="modal-content">
+      <div class="modal-illustration">
+        <img src="images/log.png" alt="illustration" style="width:290px;height:350px;border-radius:20px;">
+      </div>
+      <div class="modal-form">
+        <h2>Sign in to continue your learning journey</h2>
+        <form>
+          <label for="first" class="input-label">First Name*</label>
+          <input id="first" type="text" placeholder="Enter First Name" class="input-field" required>
+
+          <label for="last" class="input-label">Last Name*</label>
+          <input id="last" type="text" placeholder="Enter Last Name" class="input-field" required>
+
+          <label for="email" class="input-label">Email*</label>
+          <input id="email" type="email" placeholder="Enter email id" class="input-field" required>
+
+          <button type="submit" class="sign-btn" onclick="alert('Signed Up')">Sign In</button>
+        </form>
+        <div class="modal-footer">
+          <span>Already have an account? <a href="#">Log In</a></span>
+          <div class="other-options">Other&nbsp; Sign in Options</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modal HTML -->
+<div class="overlay" id="loginModalOverlay">
+  <div class="login-modal">
+    <div class="modal-left">
+      <img src="images/log.png" alt="Login Illustration" />
+    </div>
+    <div class="modal-right">
+      <button class="close-modal" id="closeLoginModal" title="Close">&times;</button>
+      <h2>Log in to continue your learning journey</h2>
+      <form class="email-form">
+        <input type="email" placeholder="Enter email" required />
+        <button type="submit" class="btn-primary">
+          <i>✉️</i> Continue With Mail
+        </button>
+      </form>
+      <div class="login-divider"></div>
+      <div class="other-login-label">Other Log in Options</div>
+      <div class="login-options">
+        <button title="Log in with Google"><b>G</b></button>
+        <button title="Log in with Facebook"><b>f</b></button>
+        <button title="Log in with Apple"><b> 🍎</b></button>
+      </div>
+      <div class="extra-links">
+        Don't Have an account? <a href="#">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section">
+
+  <!-- Contact Info -->
+  <div class="contact-header">
+    <h2>Contact us</h2>
+    <p>The quickest way to get in touch with us is by using the contact information below.</p>
+  </div>
+
+  <div class="contact-box">
+    <div>
+      <strong>Contact:</strong> <a href="tel:281738926">281738926</a>
+    </div>
+    <div>
+      <strong>Email:</strong> <a href="mailto:support@webwave.cpm">support@webwave.cpm</a>
+    </div>
+    <div>
+      <a href="#">Help Centre</a>
+    </div>
+  </div>
+
+  <!-- Office Locations -->
+  <h3 class="office-title">Our Office</h3>
+  <div class="office-locations">
+    <div class="office-block">
+      <img src="images/office-locations-mumbai.jpg" alt="Mumbai, India" />
+      <div class="office-label">Mumbai, India</div>
+    </div>
+    <div class="office-block">
+      <img src="images/san-francisco-460x350.jpeg" alt="San Francisco, CA" />
+      <div class="office-label">San Francisco, CA</div>
+    </div>
+    <div class="office-block">
+      <img src="images/Gurgaon-480x350.png" alt="Gurgaon, India" />
+      <div class="office-label">Gurgaon, India</div>
+    </div>
+  </div>
+
+  <!-- Origins Story -->
+  <div class="origins">
+    <h3>Our origins</h3>
+    <p>
+      Growing up in a small Turkish village, Udemy founder Eren Bali had few educational opportunities — until he got a computer. Fueled by his dream to compete in mathematics, he used the internet to learn his way to a silver medal in the International Math Olympiad.
+    </p>
+    <p>
+      After learning online changed his life, Eren partnered with co-founders Oktay Caglar and Gagan Biyani to achieve a common goal: to make quality education accessible to all.
+    </p>
+  </div>
+
+</div>
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>In- Demand careers</h4>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Subjects</h4>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Discover Webwave</h4>
+      <ul>
+        <li><b>Get the app</b></li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal & Accessibility</h4>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
